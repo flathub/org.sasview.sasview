@@ -58,6 +58,7 @@ modules:
               type: git
               tag-pattern: ^v([\d.]+)$
   - shared-modules/glu/glu-9.json
+  - python3-requirements-source-build.json
   - python3-requirements-dev.json
   - python3-requirements.json
   - name: patchelf
@@ -69,9 +70,9 @@ modules:
   - name: qt6-qtdatavisualization
     buildsystem: cmake-ninja
     sources:
-      - type: archive
-        url: https://download.qt.io/official_releases/qt/6.10/6.10.3/submodules/qtdatavis3d-everywhere-src-6.10.3.tar.xz
-        sha256: 230aa12d87965fe0554590b6f3d1d8a81ed4e355ba0b99586220ab3a51b1b370 
+      - type: git
+        url: https://github.com/qt/qtdatavis3d.git
+        tag: 6.10.3
     post-install:
       - cp /app/lib/${FLATPAK_ARCH}-linux-gnu/libQt6DataVisualization.so.6 /app/lib/
       - cp /app/lib/${FLATPAK_ARCH}-linux-gnu/libQt6DataVisualization.so /app/lib/
@@ -107,4 +108,4 @@ modules:
     sources:
       - type: git
         url: https://github.com/SasView/sasview.git
-        tag: v6.2.0
+        tag: v6.2.1
